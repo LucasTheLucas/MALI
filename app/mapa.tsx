@@ -9,13 +9,15 @@ type Coordinate = {
 };
 
 export default function Mapa() {
-  const URL = 'http://192.168.0.110:8082';
+  const URL = 'https://malibackend-production.up.railway.app';
   const [location, setLocation] = useState<Coordinate | null>(null);
   const [route, setRoute] = useState<Coordinate[]>([]);
   const [lixeirasBanco, setLixeirasBanco] = useState<any[]>([]);
-  const ICON_VERDE = require('../assets/images/verde.png');
-  const ICON_AMARELO = require('../assets/images/amarelo.png');
-  const ICON_VERMELHO = require('../assets/images/vermelho.png');
+  const ICON_VERDE = require('../assets/images/lverde.png');
+  const ICON_AMARELO = require('../assets/images/lamarelo.png');
+  const ICON_VERMELHO = require('../assets/images/lvermelho.png');
+  const ICON_LIXEIRO = require('../assets/images/caminhao.png');
+
 
   const points = lixeirasBanco.map((lixeira, index) => ({
     id: lixeira.id || index,
@@ -158,7 +160,7 @@ export default function Mapa() {
   );
 })}
 
-        <Marker coordinate={location} title="Você" image={ICON_VERMELHO}></Marker>
+        <Marker coordinate={location} title="Você" image={ICON_LIXEIRO}></Marker>
 
         {route.length > 0 && (
           <Polyline coordinates={route} strokeWidth={5} strokeColor="#1a4bd3" />
